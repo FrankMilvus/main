@@ -13,7 +13,7 @@ echo -e "\n===== CRITICAL LOGS ====="
 journalctl -p 3 -xb --no-pager | head -n 50
 
 echo -e "\n===== BROKEN PACKAGES ====="
-pacman -Qk 2>/dev/null | grep -v "0 altered files"
+pacman -Qk 2>/dev/null | grep -Ev "0 missing files|0 altered files" || echo "No package file issues found."
 
 echo -e "\n===== DEEP PACKAGE INTEGRITY ====="
 if command -v sudo >/dev/null 2>&1; then
